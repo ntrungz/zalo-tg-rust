@@ -1,0 +1,22 @@
+[Unit]
+Description=Zalo-Telegram Bridge Bot (Muse VM install)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/hatch/workspace/zalo-tg
+EnvironmentFile=/home/hatch/workspace/zalo-tg/.env
+Environment=ZALO_TG_RUNNER=1
+ExecStart=/home/hatch/workspace/zalo-tg/target/release/zalo-tg
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=zalo-tg
+MemoryMax=256M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

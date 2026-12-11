@@ -1,0 +1,26 @@
+[Unit]
+Description=Zalo–Telegram Bridge Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/zalo-tg
+EnvironmentFile=/root/zalo-tg/.env
+Environment=ZALO_TG_RUNNER=1
+
+ExecStart=/root/zalo-tg/target/release/zalo-tg
+
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=zalo-tg
+
+# Giới hạn nhẹ để không chiếm hết tài nguyên
+MemoryMax=256M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

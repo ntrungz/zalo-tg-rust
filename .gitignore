@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+bin/
+
+# Environment & secrets — KHÔNG commit các file này
+.env
+credentials.json
+*.json.bak
+
+# Dữ liệu runtime
+data/topics.json
+data/*.json
+data/*.json.gz
+data/bot-api/
+tmp/
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+logs/
+app-session.json
+
+
+# Added by cargo
+
+/target

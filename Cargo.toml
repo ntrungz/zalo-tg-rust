@@ -1,0 +1,38 @@
+[package]
+name = "zalo-tg"
+version = "2.0.0"
+edition = "2021"
+description = "Zalo ↔ Telegram bridge using Forum Topics"
+repository = "https://github.com/ntrungz/zalo-tg-rust"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart", "stream", "gzip", "brotli", "deflate", "zstd"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+aes = "0.8"
+cbc = "0.1"
+aes-gcm = "0.10"
+md-5 = "0.10"
+base64 = "0.22"
+hex = "0.4"
+flate2 = "1"
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+percent-encoding = "2"
+url = "2"
+regex = "1"
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+anyhow = "1"
+thiserror = "2"
+cookie = "0.18"
+mime_guess = "2"
+bytes = "1"
+tokio-util = { version = "0.7", features = ["io"] }
+unicode-segmentation = "1"
+libc = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+qrcode = { version = "0.14", features = ["image"] }
